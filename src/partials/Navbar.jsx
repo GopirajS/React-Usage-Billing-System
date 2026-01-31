@@ -1,6 +1,6 @@
 import React from 'react'
 
-const _navbar = () => {
+const Navbar = () => {
   return (
     <>
       <nav className="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
@@ -154,4 +154,4 @@ const _navbar = () => {
   )
 }
 
-export default _navbar
+export default Navbar
