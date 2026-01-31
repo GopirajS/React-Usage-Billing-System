@@ -1,59 +1,80 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 
 const Plans = () => {
+  const [plans, setPlans] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const fetchPlans = async () => {
+      try {
+        const response = await fetch('/api/plans', {
+          method: 'GET',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        })
+
+        const result = await response.json()
+
+        if (result.success) {
+          setPlans(result.data)
+        } else {
+          setError('Failed to load plans')
+        }
+      } catch (err) {
+        setError('Network error. Please try again.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchPlans()
+  }, [])
+
+  const getCardColor = (index) => {
+    const colors = ['bg-gradient-danger', 'bg-gradient-info', 'bg-gradient-success']
+    return colors[index % colors.length]
+  }
+
+  const getButtonClass = (index) => {
+    const classes = ['btn-gradient-danger', 'btn-gradient-info', 'btn-gradient-success']
+    return classes[index % classes.length]
+  }
+
   return (
     <>
       <div className="page-header">
         <h3 className="page-title">
           <span className="page-title-icon bg-gradient-primary text-white me-2">
             <i className="mdi mdi-credit-card"></i>
-          </span> Subscription
+          </span> Subscription Plans
         </h3>
       </div>
-      <div className="row">
-        <div className="col-md-4 stretch-card grid-margin">
-          <div className="card">
-            <div className="card-body">
-              <h4 className="card-title">Basic Plan</h4>
-              <h2 className="mb-4">$9.99<span className="text-muted font-weight-normal">/mo</span></h2>
-              <ul className="list-star">
-                <li>5 Projects</li>
-                <li>10 GB Storage</li>
-                <li>Email Support</li>
-              </ul>
-              <button className="btn btn-gradient-primary mt-3">Subscribe</button>
+      {loading && <p>Loading plans...</p>}
+      {error && <div className="alert alert-danger">{error}</div>}
+      {!loading && !error && (
+        <div className="row">
+          {plans.map((plan, index) => (
+            <div key={plan._id} className="col-md-4 stretch-card grid-margin">
+              <div className="card">
+                <div className={`card-body ${getCardColor(index)} text-white`}>
+                  <h4 className="card-title">{plan.name}</h4>
+                  <h2 className="mb-4">
+                    {plan.price === 0 ? 'Free' : `$${plan.price}`}
+                    <span className="text-white-50 font-weight-normal">/mo</span>
+                  </h2>
+                  <ul className="list-star">
+                    <li>{plan.units} Units</li>
+                  </ul>
+                  <button className={`btn btn-white mt-3`}>View Details</button>
+                </div>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
-        <div className="col-md-4 stretch-card grid-margin">
-          <div className="card">
-            <div className="card-body">
-              <h4 className="card-title">Pro Plan</h4>
-              <h2 className="mb-4">$19.99<span className="text-muted font-weight-normal">/mo</span></h2>
-              <ul className="list-star">
-                <li>20 Projects</li>
-                <li>50 GB Storage</li>
-                <li>Priority Support</li>
-              </ul>
-              <button className="btn btn-gradient-primary mt-3">Subscribe</button>
-            </div>
-          </div>
-        </div>
-        <div className="col-md-4 stretch-card grid-margin">
-          <div className="card">
-            <div className="card-body">
-              <h4 className="card-title">Enterprise Plan</h4>
-              <h2 className="mb-4">$49.99<span className="text-muted font-weight-normal">/mo</span></h2>
-              <ul className="list-star">
-                <li>Unlimited Projects</li>
-                <li>Unlimited Storage</li>
-                <li>24/7 Support</li>
-              </ul>
-              <button className="btn btn-gradient-primary mt-3">Subscribe</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      )}
     </>
   )
 }
