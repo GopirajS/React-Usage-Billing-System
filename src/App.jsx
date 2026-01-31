@@ -12,6 +12,7 @@ function App() {
     <BrowserRouter>
       <Routes>
 
+        {/* admin role user only */}
         <Route path="/" element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="users" element={<Users />} />
@@ -19,8 +20,14 @@ function App() {
           <Route path="subscription" element={<Subscription />} />
         </Route>
 
+        {/* admin and client role user login  */}
         <Route path="/login" element={<Login />} />
+
+        {/* only for client registration not Admin Registratoin */}
         <Route path="/registor" element={<Registore />} />
+
+
+        {/* if client role user login or registore give jwt token with cookies  */}
 
 
       </Routes>
