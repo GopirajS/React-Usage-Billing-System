@@ -1,4 +1,17 @@
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+
+
 const Navbar = () => {
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    logout()
+    navigate('/login')
+  }
+
+
   return (
     <>
       <nav className="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
@@ -10,7 +23,7 @@ const Navbar = () => {
           <button className="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
             <span className="mdi mdi-menu"></span>
           </button>
-        
+
           <ul className="navbar-nav navbar-nav-right">
             <li className="nav-item nav-profile dropdown">
               <a className="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
@@ -19,13 +32,13 @@ const Navbar = () => {
                   <span className="availability-status online"></span>
                 </div>
                 <div className="nav-profile-text">
-                  <p className="mb-1 text-black">David Greymaax</p>
+                  <p className="mb-1 text-black">{user?.email || 'User'}</p>
                 </div>
               </a>
               <div className="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
-              
+
                 <div className="dropdown-divider"></div>
-                <a className="dropdown-item" href="#">
+                <a className="dropdown-item" href="#" onClick={handleLogout}>
                   <i className="mdi mdi-logout me-2 text-primary"></i> Signout </a>
               </div>
             </li>
@@ -34,8 +47,8 @@ const Navbar = () => {
                 <i className="mdi mdi-fullscreen" id="fullscreen-button"></i>
               </a>
             </li>
-          
-          
+
+
 
 
           </ul>

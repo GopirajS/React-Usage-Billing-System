@@ -1,12 +1,16 @@
 import React from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 const Sidebar = () => {
     const location = useLocation()
+    const { user, logout } = useAuth()
+    const navigate = useNavigate()
 
     const isActive = (path) => {
         return location.pathname === path ? 'active' : ''
     }
+
 
     return (
         <>
@@ -19,8 +23,8 @@ const Sidebar = () => {
                                 <span className="login-status online"></span>
                             </div>
                             <div className="nav-profile-text d-flex flex-column">
-                                <span className="font-weight-bold mb-2">David Grey. H</span>
-                                <span className="text-secondary text-small">Project Manager</span>
+                                <span className="font-weight-bold mb-2">{user?.role || 'Role'}</span>
+                                <span className="text-secondary text-small">{user?.email || 'User'}</span>
                             </div>
                             <i className="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
                         </a>
@@ -49,6 +53,7 @@ const Sidebar = () => {
                             <i className="mdi mdi-credit-card menu-icon"></i>
                         </Link>
                     </li>
+                   
                 </ul>
             </nav>
         </>

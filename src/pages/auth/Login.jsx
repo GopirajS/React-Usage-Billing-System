@@ -1,6 +1,30 @@
-import React from 'react'
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 const Login = () => {
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+    const { login } = useAuth();
+    const navigate = useNavigate();
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError('');
+        setLoading(true);
+
+        const result = await login(email, password);
+
+        if (result.success) {
+            navigate('/');
+        } else {
+            setError(result.message);
+        }
+        setLoading(false);
+    };
+
     return (
         <>
             <div class="container-scroller">
@@ -14,15 +38,42 @@ const Login = () => {
                                     </div>
                                     <h4>Hello! let's get started</h4>
                                     <h6 class="font-weight-light">Sign in to continue.</h6>
-                                    <form class="pt-3">
+                                    <form class="pt-3" onSubmit={handleSubmit}>
+                                        {error && (
+                                            <div class="alert alert-danger mb-3">
+                                                {error}
+                                            </div>
+                                        )}
                                         <div class="form-group">
-                                            <input type="email" class="form-control form-control-lg" id="exampleInputEmail1" placeholder="Username" />
+                                            <input 
+                                                type="email" 
+                                                class="form-control form-control-lg" 
+                                                id="exampleInputEmail1" 
+                                                placeholder="Email" 
+                                                value={email}
+                                                onChange={(e) => setEmail(e.target.value)}
+                                                required
+                                            />
                                         </div>
                                         <div class="form-group">
-                                            <input type="password" class="form-control form-control-lg" id="exampleInputPassword1" placeholder="Password" />
+                                            <input 
+                                                type="password" 
+                                                class="form-control form-control-lg" 
+                                                id="exampleInputPassword1" 
+                                                placeholder="Password"
+                                                value={password}
+                                                onChange={(e) => setPassword(e.target.value)}
+                                                required
+                                            />
                                         </div>
                                         <div class="mt-3 d-grid gap-2">
-                                            <a class="btn btn-block btn-gradient-primary btn-lg font-weight-medium auth-form-btn" href="index.html">SIGN IN</a>
+                                            <button 
+                                                type="submit" 
+                                                class="btn btn-block btn-gradient-primary btn-lg font-weight-medium auth-form-btn"
+                                                disabled={loading}
+                                            >
+                                                {loading ? 'Signing in...' : 'SIGN IN'}
+                                            </button>
                                         </div>
                                         <div class="my-2 d-flex justify-content-between align-items-center">
                                             <div class="form-check">
@@ -48,4 +99,4 @@ const Login = () => {
     )
 }
 
-export default Login
+export default Login;
