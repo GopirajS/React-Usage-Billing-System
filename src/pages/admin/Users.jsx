@@ -1,6 +1,45 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 
 const Users = () => {
+  const [users, setUsers] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const response = await fetch('/api/users', {
+          method: 'GET',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        })
+
+        const result = await response.json()
+
+        if (result.success) {
+          setUsers(result.data)
+        } else {
+          setError('Failed to load users')
+        }
+      } catch (err) {
+        setError('Network error. Please try again.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchUsers()
+  }, [])
+
+  const getRoleBadge = (role) => {
+    if (role === 'admin') {
+      return <label className="badge badge-gradient-primary">Admin</label>
+    }
+    return <label className="badge badge-gradient-info">Client</label>
+  }
+
   return (
     <>
       <div className="page-header">
@@ -15,42 +54,34 @@ const Users = () => {
           <div className="card">
             <div className="card-body">
               <h4 className="card-title">User Management</h4>
-              <div className="table-responsive">
-                <table className="table">
-                  <thead>
-                    <tr>
-                      <th>ID</th>
-                      <th>Name</th>
-                      <th>Email</th>
-                      <th>Role</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>1</td>
-                      <td>David Grey</td>
-                      <td>david@example.com</td>
-                      <td>Admin</td>
-                      <td><label className="badge badge-gradient-success">Active</label></td>
-                    </tr>
-                    <tr>
-                      <td>2</td>
-                      <td>Stella Johnson</td>
-                      <td>stella@example.com</td>
-                      <td>User</td>
-                      <td><label className="badge badge-gradient-success">Active</label></td>
-                    </tr>
-                    <tr>
-                      <td>3</td>
-                      <td>Marina Michel</td>
-                      <td>marina@example.com</td>
-                      <td>User</td>
-                      <td><label className="badge badge-gradient-warning">Pending</label></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              {loading && <p>Loading users...</p>}
+              {error && <div className="alert alert-danger">{error}</div>}
+              {!loading && !error && (
+                <div className="table-responsive">
+                  <table className="table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Created At</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {users.map((user) => (
+                        <tr key={user._id}>
+                          <td>{user._id.slice(-6)}</td>
+                          <td>{user.name}</td>
+                          <td>{user.email}</td>
+                          <td>{getRoleBadge(user.role)}</td>
+                          <td>{new Date(user.createdAt).toLocaleDateString()}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           </div>
         </div>
