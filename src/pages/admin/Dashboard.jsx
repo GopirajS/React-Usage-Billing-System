@@ -1,6 +1,48 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import { useAuth } from '../../context/AuthContext'
 
 const Dashboard = () => {
+  const { token } = useAuth()
+  const [data, setData] = useState({ users: 0, plans: 0, subscriptions: 0 })
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const fetchDashboardData = async () => {
+      try {
+        const response = await fetch('/api/dashboard', {
+          method: 'GET',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        })
+
+        const result = await response.json()
+
+        if (result.success) {
+          setData(result.data)
+        } else {
+          setError('Failed to load dashboard data')
+        }
+      } catch (err) {
+        setError('Network error. Please try again.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchDashboardData()
+  }, [token])
+
+  if (loading) {
+    return <div>Loading dashboard...</div>
+  }
+
+  if (error) {
+    return <div className="alert alert-danger">{error}</div>
+  }
+
   return (
     <>
       <div className="page-header">
@@ -22,10 +64,10 @@ const Dashboard = () => {
           <div className="card bg-gradient-danger card-img-holder text-white">
             <div className="card-body">
               <img src="assets/images/dashboard/circle.svg" className="card-img-absolute" alt="circle-image" />
-              <h4 className="font-weight-normal mb-3">Weekly Sales <i className="mdi mdi-chart-line mdi-24px float-end"></i>
+              <h4 className="font-weight-normal mb-3">Users <i className="mdi mdi-account-group mdi-24px float-end"></i>
               </h4>
-              <h2 className="mb-5">$ 15,0000</h2>
-              <h6 className="card-text">Increased by 60%</h6>
+              <h2 className="mb-5">{data.users}</h2>
+              <h6 className="card-text">Total Users</h6>
             </div>
           </div>
         </div>
@@ -33,10 +75,10 @@ const Dashboard = () => {
           <div className="card bg-gradient-info card-img-holder text-white">
             <div className="card-body">
               <img src="assets/images/dashboard/circle.svg" className="card-img-absolute" alt="circle-image" />
-              <h4 className="font-weight-normal mb-3">Weekly Orders <i className="mdi mdi-bookmark-outline mdi-24px float-end"></i>
+              <h4 className="font-weight-normal mb-3">Plans <i className="mdi mdi-credit-card mdi-24px float-end"></i>
               </h4>
-              <h2 className="mb-5">45,6334</h2>
-              <h6 className="card-text">Decreased by 10%</h6>
+              <h2 className="mb-5">{data.plans}</h2>
+              <h6 className="card-text">Total Plans</h6>
             </div>
           </div>
         </div>
@@ -44,83 +86,15 @@ const Dashboard = () => {
           <div className="card bg-gradient-success card-img-holder text-white">
             <div className="card-body">
               <img src="assets/images/dashboard/circle.svg" className="card-img-absolute" alt="circle-image" />
-              <h4 className="font-weight-normal mb-3">Visitors Online <i className="mdi mdi-diamond mdi-24px float-end"></i>
+              <h4 className="font-weight-normal mb-3">Subscriptions <i className="mdi mdi'abonnement mdi-24px float-end"></i>
               </h4>
-              <h2 className="mb-5">95,5741</h2>
-              <h6 className="card-text">Increased by 5%</h6>
+              <h2 className="mb-5">{data.subscriptions}</h2>
+              <h6 className="card-text">Total Subscriptions</h6>
             </div>
           </div>
         </div>
       </div>
     
-      {/* <div className="row">
-        <div className="col-12 grid-margin">
-          <div className="card">
-            <div className="card-body">
-              <h4 className="card-title">Recent Tickets</h4>
-              <div className="table-responsive">
-                <table className="table">
-                  <thead>
-                    <tr>
-                      <th> Assignee </th>
-                      <th> Subject </th>
-                      <th> Status </th>
-                      <th> Last Update </th>
-                      <th> Tracking ID </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <img src="assets/images/faces/face1.jpg" className="me-2" alt="image" /> David Grey
-                      </td>
-                      <td> Fund is not recieved </td>
-                      <td>
-                        <label className="badge badge-gradient-success">DONE</label>
-                      </td>
-                      <td> Dec 5, 2017 </td>
-                      <td> WD-12345 </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <img src="assets/images/faces/face2.jpg" className="me-2" alt="image" /> Stella Johnson
-                      </td>
-                      <td> High loading time </td>
-                      <td>
-                        <label className="badge badge-gradient-warning">PROGRESS</label>
-                      </td>
-                      <td> Dec 12, 2017 </td>
-                      <td> WD-12346 </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <img src="assets/images/faces/face3.jpg" className="me-2" alt="image" /> Marina Michel
-                      </td>
-                      <td> Website down for one week </td>
-                      <td>
-                        <label className="badge badge-gradient-info">ON HOLD</label>
-                      </td>
-                      <td> Dec 16, 2017 </td>
-                      <td> WD-12347 </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <img src="assets/images/faces/face4.jpg" className="me-2" alt="image" /> John Doe
-                      </td>
-                      <td> Loosing control on server </td>
-                      <td>
-                        <label className="badge badge-gradient-danger">REJECTED</label>
-                      </td>
-                      <td> Dec 3, 2017 </td>
-                      <td> WD-12348 </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> */}
     </>
   )
 }

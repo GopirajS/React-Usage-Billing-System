@@ -10,54 +10,46 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 
 const PublicRoute = ({ children }) => {
-  const { isAuthenticated, loading } = useAuth();
-  
-  if (loading) {
-    return <div>Loading...</div>;
-  }
-  
-  if (isAuthenticated) {
-    return <Navigate to="/" replace />;
-  }
-  
-  return children;
+    const { isAuthenticated, loading } = useAuth();
+
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+
+    if (isAuthenticated) {
+        return <Navigate to="/" replace />;
+    }
+
+    return children;
 };
 
 function App() {
-  return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
+    return (
+        <AuthProvider>
+            <BrowserRouter>
+                <Routes>
 
-          {/* Public routes - accessible only when not logged in */}
-          <Route path="/login" element={
-            <PublicRoute>
-              <Login />
-            </PublicRoute>
-          } />
+                    {/* Public routes - accessible only when not logged in */}
+                    <Route path="/login" element={<PublicRoute> <Login /> </PublicRoute>} />
 
-          {/* Protected routes - only accessible when logged in */}
-          <Route path="/" element={
-            <ProtectedRoute>
-              <AdminLayout />
-            </ProtectedRoute>
-          }>
-            <Route index element={<Dashboard />} />
-            <Route path="users" element={<Users />} />
-            <Route path="plans" element={<Plans />} />
-            <Route path="subscription" element={<Subscription />} />
-          </Route>
+                    {/* Protected routes - only accessible when logged in */}
+                    <Route path="/" element={<ProtectedRoute> <AdminLayout /> </ProtectedRoute>}>
+                        <Route index element={<Dashboard />} />
+                        <Route path="users" element={<Users />} />
+                        <Route path="plans" element={<Plans />} />
+                        <Route path="subscription" element={<Subscription />} />
+                    </Route>
 
-          {/* only for client registration not Admin Registratoin */}
-          <Route path="/registor" element={<Registore />} />
+                    {/* only for client registration not Admin Registratoin */}
+                    <Route path="/registor" element={<Registore />} />
 
-          {/* Fallback route */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+                    {/* Fallback route */}
+                    <Route path="*" element={<Navigate to="/" replace />} />
 
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
-  )
+                </Routes>
+            </BrowserRouter>
+        </AuthProvider>
+    )
 }
 
 export default App
