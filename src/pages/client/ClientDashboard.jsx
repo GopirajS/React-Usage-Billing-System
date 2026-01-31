@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 
 const ClientDashboard = () => {
-    const { user } = useAuth();
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
     const [plans, setPlans] = useState([]);
     const [subscription, setSubscription] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -157,6 +159,11 @@ const ClientDashboard = () => {
         });
     };
 
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
+
     if (loading) {
         return (
             <div className="content-wrapper d-flex justify-content-center align-items-center" style={{ minHeight: '400px' }}>
@@ -173,6 +180,12 @@ const ClientDashboard = () => {
                 <div>
                     <h5 className="mb-0">Welcome, {user?.name || user?.username || 'User'}</h5>
                     <p className="text-muted mb-0">{user?.email}</p>
+                </div>
+                <div className="d-flex align-items-center gap-2">
+                    <button className="btn btn-outline-danger btn-sm" onClick={handleLogout}>
+                        <i className="mdi mdi-logout me-1"></i>
+                        Logout
+                    </button>
                 </div>
             </div>
 
