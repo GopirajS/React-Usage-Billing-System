@@ -11,11 +11,9 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 
 const PublicRoute = ({ children }) => {
-    const { isAuthenticated, loading } = useAuth();
+    const { isAuthenticated } = useAuth();
 
-    if (loading) {
-        return <div>Loading...</div>;
-    }
+    console.log(isAuthenticated,'isAuthenticated');
 
     if (isAuthenticated) {
         return <Navigate to="/" replace />;
@@ -32,6 +30,7 @@ function App() {
 
                     {/* Public routes - accessible only when not logged in */}
                     <Route path="/login" element={<PublicRoute> <Login /> </PublicRoute>} />
+                    <Route path="/registor" element={<PublicRoute> <Registore /> </PublicRoute>} />
 
                     {/* Protected routes - only accessible when logged in */}
                     <Route path="/" element={<ProtectedRoute> <AdminLayout /> </ProtectedRoute>}>
@@ -41,9 +40,6 @@ function App() {
                         <Route path="subscription" element={<Subscription />} />
                         <Route path="usage-logs/:subId" element={<UsageLogs />} />
                     </Route>
-
-                    {/* only for client registration not Admin Registratoin */}
-                    <Route path="/registor" element={<Registore />} />
 
                     {/* Fallback route */}
                     <Route path="*" element={<Navigate to="/" replace />} />

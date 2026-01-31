@@ -22,21 +22,39 @@ const deleteCookie = (name) => {
 };
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(() => getCookie('token'));
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Check if user is already logged in on mount
-    const storedToken = getCookie('token');
-    const storedUser = localStorage.getItem('user');
-
-    if (storedToken && storedUser) {
-      setToken(storedToken);
-      setUser(JSON.parse(storedUser));
+  const [user, setUser] = useState(() => {
+    try {
+      const stored = localStorage.getItem('user');
+      console.log('Initial user from localStorage:', stored);
+      return stored ? JSON.parse(stored) : null;
+    } catch {
+      return null;
     }
-    setLoading(false);
-  }, []);
+  });
+  const [token, setToken] = useState(() => {
+    // First try to get token from localStorage (from previous login)
+    try {
+      const stored = localStorage.getItem('user');
+      if (stored) {
+        const userData = JSON.parse(stored);
+        if (userData.token) {
+          console.log('Initial token from localStorage:', userData.token);
+          return userData.token;
+        }
+      }
+    } catch {
+      // Ignore parse errors
+    }
+    // Fall back to cookie
+    const t = getCookie('token');
+    console.log('Initial token from cookie:', t);
+    return t;
+  });
+
+  // Debug logging
+  useEffect(() => {
+    console.log('Auth state changed - token:', token, 'user:', user ? 'present' : 'null', 'isAuthenticated:', !!(token && user));
+  }, [token, user]);
 
   const login = async (email, password) => {
     try {
@@ -78,8 +96,7 @@ export const AuthProvider = ({ children }) => {
     token,
     login,
     logout,
-    loading,
-    isAuthenticated: !!token,
+    isAuthenticated: !!(token && user),
   }), [user, token]);
 
   return (

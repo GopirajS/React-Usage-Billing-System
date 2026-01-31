@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const Registore = () => {
     return (
@@ -43,7 +44,7 @@ const Registore = () => {
                                         <div class="mt-3 d-grid gap-2">
                                             <a class="btn btn-block btn-gradient-primary btn-lg font-weight-medium auth-form-btn" href="index.html">SIGN UP</a>
                                         </div>
-                                        <div class="text-center mt-4 font-weight-light"> Already have an account? <a href="login.html" class="text-primary">Login</a>
+                                        <div class="text-center mt-4 font-weight-light"> Already have an account? <Link to="/login" class="text-primary">Login</Link>
                                         </div>
                                     </form>
                                 </div>
