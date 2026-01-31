@@ -12,16 +12,7 @@ const Navbar = () => {
           <button className="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
             <span className="mdi mdi-menu"></span>
           </button>
-          <div className="search-field d-none d-md-block">
-            <form className="d-flex align-items-center h-100" action="#">
-              <div className="input-group">
-                <div className="input-group-prepend bg-transparent">
-                  <i className="input-group-text border-0 mdi mdi-magnify"></i>
-                </div>
-                <input type="text" className="form-control bg-transparent border-0" placeholder="Search projects" />
-              </div>
-            </form>
-          </div>
+        
           <ul className="navbar-nav navbar-nav-right">
             <li className="nav-item nav-profile dropdown">
               <a className="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
@@ -34,8 +25,7 @@ const Navbar = () => {
                 </div>
               </a>
               <div className="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
-                <a className="dropdown-item" href="#">
-                  <i className="mdi mdi-cached me-2 text-success"></i> Activity Log </a>
+              
                 <div className="dropdown-divider"></div>
                 <a className="dropdown-item" href="#">
                   <i className="mdi mdi-logout me-2 text-primary"></i> Signout </a>

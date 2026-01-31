@@ -4,6 +4,8 @@ import Dashboard from './pages/admin/Dashboard'
 import Users from './pages/admin/Users'
 import Plans from './pages/admin/Plans'
 import Subscription from './pages/admin/Subscription'
+import Login from './pages/auth/Login'
+import Registore from './pages/auth/Registore'
 
 function App() {
   return (
@@ -16,6 +18,9 @@ function App() {
           <Route path="plans" element={<Plans />} />
           <Route path="subscription" element={<Subscription />} />
         </Route>
+
+        <Route path="/login" element={<Login />} />
+        <Route path="/registor" element={<Registore />} />
 
 
       </Routes>
