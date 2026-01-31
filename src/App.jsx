@@ -58,9 +58,6 @@ function App() {
                         <Route index element={<ClientDashboard />} />
                     </Route>
 
-                    {/* Redirect to appropriate dashboard based on role */}
-                    <Route path="/dashboard" element={<RoleBasedRedirect />} />
-
                     {/* Fallback route */}
                     <Route path="*" element={<RoleBasedRedirect />} />
 
