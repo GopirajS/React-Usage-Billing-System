@@ -1,22 +1,23 @@
 // API Configuration
 // This file centralizes the base URL for all API calls in the project
+// Use environment variable VITE_API_BASE_URL or fallback to default
 
-// For production, use the Vercel deployed backend
-// For development, you can use relative paths (proxy) or localhost
-const getBaseUrl = () => {
-  // Check if we're in production (Vite's import.meta.env.PROD)
-  if (import.meta.env.PROD) {
-    return 'https://nodejs-express-geocoding.vercel.app';
+// Base URL for the backend API - from environment variable or default
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://nodejs-express-geocoding.vercel.app";
+
+// Helper function to get JWT token from localStorage
+const getToken = () => {
+  try {
+    const user = localStorage.getItem('user');
+    if (user) {
+      const userData = JSON.parse(user);
+      return userData.token || null;
+    }
+  } catch (e) {
+    console.error('Error getting token:', e);
   }
-  
-  // For development, use relative path (relies on Vite proxy)
-  // Or uncomment the line below to use localhost directly
-  // return 'http://localhost:5000';
-  return '';
+  return null;
 };
-
-// Export the base URL
-export const API_BASE_URL = getBaseUrl();
 
 // Helper function to create full API URLs
 export const createApiUrl = (endpoint) => {
@@ -35,11 +36,23 @@ export const createApiUrl = (endpoint) => {
   return `${cleanBaseUrl}${cleanEndpoint}`;
 };
 
-// Common fetch options
-export const fetchOptions = {
-  headers: {
+// Get auth headers with JWT token
+export const getAuthHeaders = () => {
+  const headers = {
     'Content-Type': 'application/json',
-  },
+  };
+  
+  const token = getToken();
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+  
+  return headers;
+};
+
+// Common fetch options with auth
+export const fetchOptions = {
+  headers: getAuthHeaders(),
   credentials: 'include',
 };
 
@@ -48,6 +61,7 @@ export const apiGet = async (endpoint) => {
   const url = createApiUrl(endpoint);
   const response = await fetch(url, {
     ...fetchOptions,
+    headers: getAuthHeaders(),
     method: 'GET',
   });
   return response.json();
@@ -58,6 +72,7 @@ export const apiPost = async (endpoint, data) => {
   const url = createApiUrl(endpoint);
   const response = await fetch(url, {
     ...fetchOptions,
+    headers: getAuthHeaders(),
     method: 'POST',
     body: JSON.stringify(data),
   });
@@ -69,6 +84,7 @@ export const apiPut = async (endpoint, data) => {
   const url = createApiUrl(endpoint);
   const response = await fetch(url, {
     ...fetchOptions,
+    headers: getAuthHeaders(),
     method: 'PUT',
     body: JSON.stringify(data),
   });
@@ -80,6 +96,7 @@ export const apiDelete = async (endpoint) => {
   const url = createApiUrl(endpoint);
   const response = await fetch(url, {
     ...fetchOptions,
+    headers: getAuthHeaders(),
     method: 'DELETE',
   });
   return response.json();

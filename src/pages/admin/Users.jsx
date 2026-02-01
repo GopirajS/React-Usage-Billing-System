@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { createApiUrl } from '../../config/api'
+import { createApiUrl, getAuthHeaders } from '../../config/api'
 
 const Users = () => {
   const [users, setUsers] = useState([])
@@ -12,9 +12,7 @@ const Users = () => {
         const response = await fetch(createApiUrl('/api/users'), {
           method: 'GET',
           credentials: 'include',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: getAuthHeaders(),
         })
 
         const result = await response.json()

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useAuth } from '../../context/AuthContext'
-import { createApiUrl } from '../../config/api'
+import { createApiUrl, getAuthHeaders } from '../../config/api'
 
 const Dashboard = () => {
   const { token } = useAuth()
@@ -14,9 +14,7 @@ const Dashboard = () => {
         const response = await fetch(createApiUrl('/api/dashboard'), {
           method: 'GET',
           credentials: 'include',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: getAuthHeaders(),
         })
 
         const result = await response.json()

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { createApiUrl } from '../../config/api'
+import { createApiUrl, getAuthHeaders } from '../../config/api'
 
 const ClientDashboard = () => {
     const { user, logout } = useAuth();
@@ -33,9 +33,7 @@ const ClientDashboard = () => {
                 const subResponse = await fetch(createApiUrl('/api/plans/subscriptions'), {
                     method: 'GET',
                     credentials: 'include',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
+                    headers: getAuthHeaders(),
                 });
                 const subData = await subResponse.json();
                 if (subData.success && Array.isArray(subData.data) && subData.data.length > 0) {
@@ -46,9 +44,7 @@ const ClientDashboard = () => {
                 const plansResponse = await fetch(createApiUrl('/api/plans'), {
                     method: 'GET',
                     credentials: 'include',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
+                    headers: getAuthHeaders(),
                 });
                 const plansResult = await plansResponse.json();
                 if (plansResult.success) {
@@ -77,9 +73,7 @@ const ClientDashboard = () => {
             const response = await fetch(createApiUrl('/api/geocoding'), {
                 method: 'POST',
                 credentials: 'include',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: getAuthHeaders(),
                 body: JSON.stringify({ location: locationInput }),
             });
 
@@ -119,9 +113,7 @@ const ClientDashboard = () => {
             const response = await fetch(createApiUrl('/api/plans/subscribe'), {
                 method: 'POST',
                 credentials: 'include',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: getAuthHeaders(),
                 body: JSON.stringify({ plan_id: planId, start_date: startDate }),
             });
 
@@ -133,9 +125,7 @@ const ClientDashboard = () => {
                 const subResponse = await fetch(createApiUrl('/api/plans/subscriptions'), {
                     method: 'GET',
                     credentials: 'include',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
+                    headers: getAuthHeaders(),
                 });
                 const subData = await subResponse.json();
                 if (subData.success && Array.isArray(subData.data) && subData.data.length > 0) {

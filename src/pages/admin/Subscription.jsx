@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { createApiUrl } from '../../config/api'
+import { createApiUrl, getAuthHeaders } from '../../config/api'
 
 const Subscription = () => {
   const [subscriptions, setSubscriptions] = useState([])
@@ -13,9 +13,7 @@ const Subscription = () => {
         const response = await fetch(createApiUrl('/api/plans/subscriptions'), {
           method: 'GET',
           credentials: 'include',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: getAuthHeaders(),
         })
 
         const result = await response.json()

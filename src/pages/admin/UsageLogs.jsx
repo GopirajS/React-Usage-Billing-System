@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { createApiUrl } from '../../config/api'
+import { createApiUrl, getAuthHeaders } from '../../config/api'
 
 const UsageLogs = () => {
   const { subId } = useParams()
@@ -14,9 +14,7 @@ const UsageLogs = () => {
         const response = await fetch(createApiUrl(`/api/usage-logs/${subId}`), {
           method: 'GET',
           credentials: 'include',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: getAuthHeaders(),
         })
 
         const result = await response.json()

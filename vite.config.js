@@ -1,16 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
+// To change port, edit the value below or use: npm run dev -- --port 4000
 export default defineConfig({
   plugins: [react()],
   server: {
-    proxy: {
-      '/api': {
-        target: 'https://nodejs-express-geocoding.vercel.app',
-        changeOrigin: true,
-        secure: false,
-      }
-    }
+    port: 3000
   }
 })
