@@ -73,7 +73,7 @@ const ClientDashboard = () => {
         setGeocodingError('');
 
         try {
-            const response = await fetch('http://localhost:8000/api/geocoding', {
+            const response = await fetch('/api/geocoding', {
                 method: 'POST',
                 credentials: 'include',
                 headers: {
