@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { createApiUrl } from '../../config/api'
 
 const Plans = () => {
   const [plans, setPlans] = useState([])
@@ -8,7 +9,7 @@ const Plans = () => {
   useEffect(() => {
     const fetchPlans = async () => {
       try {
-        const response = await fetch('/api/plans', {
+        const response = await fetch(createApiUrl('/api/plans'), {
           method: 'GET',
           credentials: 'include',
           headers: {

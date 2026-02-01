@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import { createApiUrl } from '../../config/api'
 
 const ClientDashboard = () => {
     const { user, logout } = useAuth();
@@ -29,7 +30,7 @@ const ClientDashboard = () => {
         const fetchData = async () => {
             try {
                 // Fetch subscription status
-                const subResponse = await fetch('/api/plans/subscriptions', {
+                const subResponse = await fetch(createApiUrl('/api/plans/subscriptions'), {
                     method: 'GET',
                     credentials: 'include',
                     headers: {
@@ -42,7 +43,7 @@ const ClientDashboard = () => {
                 }
 
                 // Fetch available plans
-                const plansResponse = await fetch('/api/plans', {
+                const plansResponse = await fetch(createApiUrl('/api/plans'), {
                     method: 'GET',
                     credentials: 'include',
                     headers: {
@@ -73,7 +74,7 @@ const ClientDashboard = () => {
         setGeocodingError('');
 
         try {
-            const response = await fetch('/api/geocoding', {
+            const response = await fetch(createApiUrl('/api/geocoding'), {
                 method: 'POST',
                 credentials: 'include',
                 headers: {
@@ -115,7 +116,7 @@ const ClientDashboard = () => {
         const startDate = new Date().toISOString().split('T')[0];
 
         try {
-            const response = await fetch('/api/plans/subscribe', {
+            const response = await fetch(createApiUrl('/api/plans/subscribe'), {
                 method: 'POST',
                 credentials: 'include',
                 headers: {
@@ -129,7 +130,7 @@ const ClientDashboard = () => {
             if (response.ok) {
                 setSuccess('Subscription created successfully!');
                 // Refresh subscription data
-                const subResponse = await fetch('/api/plans/subscriptions', {
+                const subResponse = await fetch(createApiUrl('/api/plans/subscriptions'), {
                     method: 'GET',
                     credentials: 'include',
                     headers: {
