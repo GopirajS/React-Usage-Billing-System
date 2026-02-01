@@ -19,7 +19,7 @@ const Login = () => {
 
         if (result.success) {
             navigate('/');
-        } else {
+        } else {""
             setError(result.message);
         }
         setLoading(false);
